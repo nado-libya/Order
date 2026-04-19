@@ -3,148 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NADO PRO | Enterprise</title>
+    <title>NADO LIBYA | Enterprise Management</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #2563eb;
-            --bg-main: #fcfcfd;
-        }
-        body { 
-            font-family: 'Cairo', sans-serif; 
-            background-color: var(--bg-main);
-            color: var(--primary);
-            user-select: none;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(241, 245, 249, 1);
-            border-radius: 24px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01), 0 2px 4px -1px rgba(0,0,0,0.01);
-        }
-        .input-global {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-            transition: all 0.3s;
-            width: 100%;
-        }
-        .input-global:focus {
-            background: white;
-            border-color: var(--accent);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            padding: 14px 24px;
-            border-radius: 14px;
-            font-weight: 700;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-primary:active { transform: scale(0.97); }
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            color: #94a3b8;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-        .nav-item.active { color: var(--accent); }
-        .tab-content { animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        :root { --primary: #020617; --accent: #2563eb; --bg-main: #f8fafc; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-main); color: var(--primary); }
+        .glass-card { background: white; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .input-global { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; transition: 0.3s; width: 100%; font-weight: 600; }
+        .input-global:focus { background: white; border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+        .btn-primary { background: var(--primary); color: white; padding: 14px 24px; border-radius: 14px; font-weight: 700; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-secondary { background: #f1f5f9; color: #475569; padding: 14px 24px; border-radius: 14px; font-weight: 700; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #94a3b8; cursor: pointer; transition: 0.2s; }
+        .nav-item.active { color: var(--accent); transform: translateY(-2px); }
+        .badge-danger { background: #fee2e2; color: #ef4444; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; }
+        .badge-success { background: #dcfce7; color: #16a34a; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; }
     </style>
 </head>
-<body class="pb-28">
+<body class="pb-32">
 
-    <!-- Auth System -->
-    <div id="auth-view" class="fixed inset-0 z-[100] bg-white flex items-center justify-center p-6 overflow-y-auto">
-        <div class="w-full max-w-md text-center py-6">
-            <div class="mb-6">
-                <div class="inline-flex p-5 bg-slate-950 text-white rounded-[2rem] shadow-2xl mb-4">
-                    <i data-lucide="sparkles" size="32"></i>
+    <!-- Auth View -->
+    <div id="auth-view" class="fixed inset-0 z-[100] bg-white flex items-center justify-center p-6">
+        <div class="w-full max-w-md text-center">
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-black text-white rounded-3xl shadow-2xl mb-6">
+                    <span class="text-4xl font-black">N</span>
                 </div>
-                <h1 class="text-3xl font-black tracking-tighter text-slate-900">نادو برو</h1>
-                <p class="text-slate-500 text-sm mt-2 px-6 leading-relaxed">
-                    منصة ذكية متكاملة لإدارة فروع نادو ليبيا للموضة، توفر دقة عالية في حساب الرواتب (6 ساعات) وإدارة المصاريف مع تقارير احترافية بلمسة زر.
-                </p>
+                <h1 class="text-4xl font-black tracking-tighter text-slate-900">NADO LIBYA</h1>
+                <div class="mt-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-slate-600 text-sm leading-relaxed font-semibold">
+                        نظام الإدارة المالية الذكي لشركة نادو ليبيا للموضة. صُمم هذا التطبيق خصيصاً لتنظيم الرواتب، متابعة الحضور والخصومات، وإدارة مصروفات الفروع بشكل آلي ودقيق.
+                    </p>
+                </div>
             </div>
-            
             <div class="glass-card p-8 space-y-4 text-right">
-                <h3 class="text-lg font-black mb-2 text-center">تسجيل الدخول</h3>
-                <input id="auth-user" type="text" placeholder="اسم المستخدم" class="input-global font-bold">
-                <input id="auth-pass" type="password" placeholder="كلمة المرور" class="input-global font-bold">
-                
+                <input id="auth-user" type="text" placeholder="اسم المستخدم" class="input-global">
+                <input id="auth-pass" type="password" placeholder="كلمة المرور" class="input-global">
                 <div id="branch-select-container" class="hidden">
-                    <label class="text-[10px] font-bold text-slate-400 mr-2">هذا أول دخول، يرجى تحديد الفرع:</label>
-                    <input id="auth-branch" type="text" list="branches" placeholder="مثلاً: بنغازي، طرابلس..." class="input-global font-bold mt-1">
-                    <datalist id="branches">
-                        <option value="بنغازي">
-                        <option value="حي الأندلس">
-                        <option value="جرابة">
-                        <option value="طرابلس الرئيسي">
-                    </datalist>
+                    <input id="auth-branch" type="text" placeholder="تحديد الفرع (بنغازي، طرابلس...)" class="input-global">
                 </div>
-
-                <button onclick="login()" class="btn-primary w-full mt-2">دخول المنصة</button>
-                <div id="login-msg" class="text-xs font-bold text-red-500 hidden text-center">يرجى ملء جميع الحقول</div>
+                <button onclick="login()" class="btn-primary w-full shadow-lg shadow-blue-900/10">تسجيل الدخول</button>
             </div>
-            
-            <p class="text-[10px] text-slate-400 mt-8 uppercase tracking-widest font-black">NADO PRO - Enterprise v2.0</p>
         </div>
     </div>
 
-    <!-- Main Application -->
+    <!-- App View -->
     <div id="app-view" class="hidden">
-        <header class="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-slate-100 p-5 flex justify-between items-center z-50">
+        <header class="sticky top-0 bg-white/80 backdrop-blur-xl border-b p-5 flex justify-between items-center z-50">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-slate-950 text-white rounded-xl flex items-center justify-center shadow-lg">
-                    <span class="font-black text-lg">N</span>
-                </div>
-                <div>
-                    <h2 class="font-black text-slate-900 leading-none text-sm">NADO LIBYA</h2>
-                    <span id="display-branch" class="text-[9px] font-black text-blue-600"></span>
+                <div class="w-10 h-10 bg-black text-white rounded-xl flex items-center justify-center font-black">N</div>
+                <div class="text-right">
+                    <h2 class="font-black text-slate-900 text-sm leading-none">NADO LIBYA</h2>
+                    <span id="display-branch" class="text-[10px] font-bold text-blue-600"></span>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span id="display-user" class="text-[10px] font-black text-slate-400"></span>
-                <button onclick="logout()" class="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-red-500 transition">
-                    <i data-lucide="power" size="16"></i>
-                </button>
+            <div class="flex items-center gap-2">
+                 <span id="display-report-name" class="bg-slate-100 px-3 py-1 rounded-full text-[10px] font-black text-slate-600"></span>
+                 <button onclick="location.reload()" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500"><i data-lucide="log-out" size="16"></i></button>
             </div>
         </header>
 
         <main id="view-container" class="p-4 max-w-4xl mx-auto"></main>
 
-        <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-lg bg-white/90 backdrop-blur-2xl border border-slate-100 p-4 rounded-[2rem] shadow-2xl flex justify-around items-center z-50">
-            <button onclick="switchTab('home')" id="tab-home" class="nav-item active"><i data-lucide="home"></i><span class="text-[9px] font-bold">الرئيسية</span></button>
-            <button onclick="switchTab('staff')" id="tab-staff" class="nav-item"><i data-lucide="users"></i><span class="text-[9px] font-bold">الموظفين</span></button>
-            <button onclick="switchTab('ledger')" id="tab-ledger" class="nav-item"><i data-lucide="credit-card"></i><span class="text-[9px] font-bold">المصاريف</span></button>
-            <button onclick="switchTab('reports')" id="tab-reports" class="nav-item"><i data-lucide="printer"></i><span class="text-[9px] font-bold">التقارير</span></button>
+        <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-lg bg-white/90 backdrop-blur-2xl border p-4 rounded-[2rem] shadow-2xl flex justify-around items-center z-50">
+            <button onclick="switchTab('home')" id="tab-home" class="nav-item active"><i data-lucide="layout-dashboard"></i><span class="text-[9px] font-extrabold">الرئيسية</span></button>
+            <button onclick="switchTab('staff')" id="tab-staff" class="nav-item"><i data-lucide="users-round"></i><span class="text-[9px] font-extrabold">الموظفين</span></button>
+            <button onclick="switchTab('ledger')" id="tab-ledger" class="nav-item"><i data-lucide="receipt"></i><span class="text-[9px] font-extrabold">المصاريف</span></button>
+            <button onclick="switchTab('reports')" id="tab-reports" class="nav-item"><i data-lucide="settings"></i><span class="text-[9px] font-extrabold">الضبط</span></button>
         </nav>
     </div>
 
-    <!-- Modal System -->
-    <div id="modal-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
-        <div id="modal-body" class="bg-white w-full max-w-2xl rounded-t-[2.5rem] sm:rounded-[2rem] p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <!-- Modal Content Injected Here -->
-        </div>
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="modal-body" class="bg-white w-full max-w-2xl rounded-t-[2.5rem] sm:rounded-[3rem] p-8 max-h-[92vh] overflow-y-auto shadow-2xl relative"></div>
     </div>
 
     <script>
@@ -154,95 +87,62 @@
             ledger: [],
             config: {
                 branch: '',
-                curr: 'د.ل',
-                workHours: 180,
-                reportTemplate: 'modern' // classic, modern, colorful
+                reportName: 'كشف شهر أكتوبر',
+                reportTemplate: 'modern',
+                curr: 'د.ل'
             }
         };
 
-        // Logic Initialization
+        // Initialize Icons & Auth Check
         window.onload = () => {
             lucide.createIcons();
-            // Check if user credentials already present in UI to show branch selector
-            document.getElementById('auth-user').addEventListener('input', checkUserStoredBranch);
+            document.getElementById('auth-user').addEventListener('input', (e) => {
+                const meta = localStorage.getItem(`nado_meta_${e.target.value.trim()}`);
+                document.getElementById('branch-select-container').className = meta ? 'hidden' : 'block animate-pulse';
+            });
         };
-
-        function checkUserStoredBranch() {
-            const user = document.getElementById('auth-user').value.trim();
-            if(user) {
-                const legacyData = localStorage.getItem(`np_data_meta_${user}`);
-                if(!legacyData) {
-                    document.getElementById('branch-select-container').classList.remove('hidden');
-                } else {
-                    document.getElementById('branch-select-container').classList.add('hidden');
-                }
-            }
-        }
 
         function login() {
             const user = document.getElementById('auth-user').value.trim();
             const pass = document.getElementById('auth-pass').value.trim();
-            const msg = document.getElementById('login-msg');
+            if(!user || !pass) return;
+
+            const meta = JSON.parse(localStorage.getItem(`nado_meta_${user}`));
+            let branch = meta ? meta.branch : document.getElementById('auth-branch').value.trim();
             
-            if(!user || !pass) {
-                msg.classList.remove('hidden');
-                return;
-            }
+            if(!branch) return;
 
-            const branchInput = document.getElementById('auth-branch').value.trim();
-            const storedMeta = JSON.parse(localStorage.getItem(`np_data_meta_${user}`));
+            localStorage.setItem(`nado_meta_${user}`, JSON.stringify({ branch }));
+            currentUserId = btoa(`${user}_${pass}`).substring(0, 12);
             
-            let finalBranch = storedMeta ? storedMeta.branch : branchInput;
-
-            if(!finalBranch) {
-                document.getElementById('branch-select-container').classList.remove('hidden');
-                msg.innerText = "يرجى تحديد فرع للعمل";
-                msg.classList.remove('hidden');
-                return;
+            const saved = JSON.parse(localStorage.getItem(`nado_data_${currentUserId}`));
+            if(saved) {
+                state.staff = saved.staff || [];
+                state.ledger = saved.ledger || [];
+                state.config = {...state.config, ...saved.config};
             }
-
-            // Store branch metadata for this user
-            localStorage.setItem(`np_data_meta_${user}`, JSON.stringify({ branch: finalBranch }));
-
-            currentUserId = btoa(`${user}_${pass}`).substring(0, 16);
-            load(finalBranch);
+            state.config.branch = branch;
             
             document.getElementById('auth-view').style.display = 'none';
             document.getElementById('app-view').classList.remove('hidden');
-            document.getElementById('display-user').innerText = user;
+            document.getElementById('display-branch').innerText = `فرع ${branch}`;
+            document.getElementById('display-report-name').innerText = state.config.reportName;
             switchTab('home');
         }
 
-        function load(branch) {
-            const savedData = JSON.parse(localStorage.getItem(`np_data_${currentUserId}`));
-            if(savedData) {
-                state.staff = savedData.staff || [];
-                state.ledger = savedData.ledger || [];
-                state.config = savedData.config || state.config;
-            }
-            state.config.branch = branch;
-            document.getElementById('display-branch').innerText = `فرع ${state.config.branch}`;
-            save();
-        }
+        function save() { localStorage.setItem(`nado_data_${currentUserId}`, JSON.stringify(state)); }
 
-        function save() {
-            if(!currentUserId) return;
-            localStorage.setItem(`np_data_${currentUserId}`, JSON.stringify(state));
-        }
-
-        function logout() { location.reload(); }
-
-        // Calculation Engine (6 Hours Daily)
         function calc(s) {
             const base = parseFloat(s.base) || 0;
             const hRate = base / 180;
-            const overtime = (parseFloat(s.otHours) || 0) * (hRate * 1.5);
-            const lossAbs = (parseFloat(s.absDays) || 0) * (base / 30);
-            const lossLate = (parseFloat(s.lateHrs) || 0) * hRate;
-            const manualDisc = (s.discounts || []).reduce((a, b) => a + parseFloat(b.val), 0);
-            return {
-                net: Math.max(0, Math.round(base + overtime - lossAbs - lossLate - manualDisc)),
-                overtime, lossAbs, lossLate, manualDisc, hRate
+            const ot = (parseFloat(s.otHours) || 0) * (hRate * 1.5);
+            const abs = (parseFloat(s.absDays) || 0) * (base / 30);
+            const late = (parseFloat(s.lateHrs) || 0) * hRate;
+            const totalLoss = abs + late;
+            return { 
+                net: Math.max(0, Math.round(base + ot - totalLoss)), 
+                ot: Math.round(ot), 
+                loss: Math.round(totalLoss) 
             };
         }
 
@@ -251,112 +151,134 @@
             document.getElementById(`tab-${t}`).classList.add('active');
             const c = document.getElementById('view-container');
             c.innerHTML = '';
-            
             if(t === 'home') renderHome(c);
             else if(t === 'staff') renderStaff(c);
             else if(t === 'ledger') renderLedger(c);
             else if(t === 'reports') renderReports(c);
-            
             lucide.createIcons();
-            window.scrollTo(0,0);
         }
 
         function renderHome(c) {
             const totalSal = state.staff.reduce((a, b) => a + calc(b).net, 0);
             const totalExp = state.ledger.reduce((a, b) => a + parseFloat(b.amount), 0);
-
             c.innerHTML = `
-                <div class="tab-content space-y-6">
-                    <div class="glass-card p-8 bg-slate-950 text-white relative overflow-hidden">
-                        <div class="relative z-10 text-right">
-                            <h3 class="text-xs font-black text-blue-400 uppercase mb-4">ملخص النشاط المالي</h3>
-                            <div class="grid grid-cols-2 gap-6">
-                                <div>
-                                    <p class="text-[10px] opacity-60 font-bold mb-1">الإنفاق الكلي</p>
-                                    <p class="text-2xl font-black">${(totalSal + totalExp).toLocaleString()}</p>
-                                </div>
-                                <div>
-                                    <p class="text-[10px] opacity-60 font-bold mb-1">عدد الموظفين</p>
-                                    <p class="text-2xl font-black">${state.staff.length}</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="space-y-6">
+                    <div class="glass-card p-8 bg-slate-900 text-white text-right relative overflow-hidden">
+                         <div class="absolute -left-4 -top-4 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl"></div>
+                         <div class="relative z-10">
+                            <p class="text-[10px] opacity-60 font-black mb-1">إجمالي التزامات الفرع</p>
+                            <p class="text-4xl font-black">${(totalSal + totalExp).toLocaleString()} <span class="text-lg opacity-50">${state.config.curr}</span></p>
+                            <p class="text-[10px] mt-6 bg-white/10 inline-block px-3 py-1 rounded-full font-bold">${state.config.reportName}</p>
+                         </div>
                     </div>
-
                     <div class="grid grid-cols-2 gap-4">
-                        <div onclick="openSalarySummary()" class="glass-card p-6 border-r-4 border-r-blue-600 cursor-pointer active:scale-95 transition">
-                            <p class="text-[10px] text-slate-400 font-bold">إجمالي المرتبات</p>
-                            <p class="text-xl font-black mt-1">${totalSal.toLocaleString()}</p>
-                            <span class="text-[8px] text-blue-600 font-bold block mt-2">عرض التفاصيل ←</span>
+                        <div onclick="showDetailedSalaries()" class="glass-card p-6 border-b-4 border-blue-600 cursor-pointer active:scale-95 transition">
+                            <div class="flex justify-between items-start mb-2">
+                                <i data-lucide="users" class="text-blue-600" size="20"></i>
+                                <span class="badge-success">نشط</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 font-bold">صافي المرتبات</p>
+                            <p class="text-2xl font-black mt-1 text-slate-800">${totalSal.toLocaleString()}</p>
                         </div>
-                        <div onclick="switchTab('ledger')" class="glass-card p-6 border-r-4 border-r-rose-500 cursor-pointer active:scale-95 transition">
-                            <p class="text-[10px] text-slate-400 font-bold">إجمالي المصروفات</p>
-                            <p class="text-xl font-black mt-1">${totalExp.toLocaleString()}</p>
-                            <span class="text-[8px] text-rose-500 font-bold block mt-2">السجل الكامل ←</span>
+                        <div onclick="showDetailedExpenses()" class="glass-card p-6 border-b-4 border-rose-500 cursor-pointer active:scale-95 transition">
+                            <div class="flex justify-between items-start mb-2">
+                                <i data-lucide="wallet" class="text-rose-500" size="20"></i>
+                                <span class="badge-danger">منصرف</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 font-bold">المصروفات</p>
+                            <p class="text-2xl font-black mt-1 text-slate-800">${totalExp.toLocaleString()}</p>
                         </div>
                     </div>
                 </div>
             `;
+            lucide.createIcons();
         }
 
-        function openSalarySummary() {
+        // Details View: Salaries
+        function showDetailedSalaries() {
             const b = document.getElementById('modal-body');
             document.getElementById('modal-overlay').classList.remove('hidden');
             b.innerHTML = `
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-xl font-black">تفاصيل المرتبات</h3>
-                    <button onclick="closeModal()"><i data-lucide="x"></i></button>
+                <div class="flex justify-between items-center mb-8 border-b pb-4">
+                    <h3 class="text-2xl font-black">تفصيل المرتبات</h3>
+                    <button onclick="closeModal()" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center"><i data-lucide="x"></i></button>
                 </div>
-                <div class="space-y-3 mb-6">
-                    ${state.staff.map(s => {
-                        const c = calc(s);
-                        return `
-                            <div class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
-                                <div class="text-right">
-                                    <p class="font-bold text-sm">${s.name}</p>
-                                    <p class="text-[9px] text-slate-400 font-bold">أساسي: ${s.base} | صافي: ${c.net}</p>
-                                </div>
-                                <div class="text-left">
-                                    <div class="flex gap-2 text-[8px] font-black">
-                                        <span class="text-emerald-600">زيادة: +${Math.round(c.overtime)}</span>
-                                        <span class="text-rose-600">خصم: -${Math.round(c.lossAbs + c.lossLate + c.manualDisc)}</span>
-                                    </div>
-                                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm">
+                        <thead>
+                            <tr class="text-slate-400 font-bold border-b">
+                                <th class="pb-3 px-2">الموظف</th>
+                                <th class="pb-3 px-2">إضافي</th>
+                                <th class="pb-3 px-2">خصم</th>
+                                <th class="pb-3 px-2">الصافي</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            ${state.staff.map(s => {
+                                const c = calc(s);
+                                return `
+                                    <tr>
+                                        <td class="py-4 px-2 font-bold">${s.name}</td>
+                                        <td class="py-4 px-2 text-emerald-600 font-black">+${c.ot}</td>
+                                        <td class="py-4 px-2 text-rose-500 font-black">-${c.loss}</td>
+                                        <td class="py-4 px-2 font-black text-slate-900 underline decoration-blue-500 decoration-2">${c.net}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                    ${state.staff.length === 0 ? '<p class="text-center py-10 text-slate-300">لا توجد بيانات حالياً</p>' : ''}
+                </div>
+                <button onclick="closeModal()" class="btn-secondary w-full mt-8">إغلاق المعاينة</button>
+            `;
+            lucide.createIcons();
+        }
+
+        // Details View: Expenses
+        function showDetailedExpenses() {
+            const b = document.getElementById('modal-body');
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            b.innerHTML = `
+                <div class="flex justify-between items-center mb-8 border-b pb-4">
+                    <h3 class="text-2xl font-black">تفصيل المصروفات</h3>
+                    <button onclick="closeModal()" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center"><i data-lucide="x"></i></button>
+                </div>
+                <div class="space-y-4">
+                    ${state.ledger.map(ex => `
+                        <div class="flex justify-between items-center p-4 bg-slate-50 rounded-2xl">
+                            <div>
+                                <p class="font-bold text-slate-800">${ex.title}</p>
+                                <p class="text-[10px] text-slate-400">${ex.date}</p>
                             </div>
-                        `;
-                    }).join('') || '<p class="text-center py-6 text-slate-400">لا يوجد بيانات</p>'}
+                            <p class="font-black text-rose-600 text-lg">${ex.amount}</p>
+                        </div>
+                    `).join('')}
+                    ${state.ledger.length === 0 ? '<p class="text-center py-10 text-slate-300">لا توجد مصروفات مسجلة</p>' : ''}
                 </div>
-                <button onclick="switchTab('reports'); closeModal();" class="btn-primary w-full">توليد تقرير للطباعة</button>
+                <button onclick="closeModal()" class="btn-secondary w-full mt-8">إغلاق المعاينة</button>
             `;
             lucide.createIcons();
         }
 
         function renderStaff(c) {
             c.innerHTML = `
-                <div class="tab-content">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-black">إدارة الموظفين</h3>
-                        <button onclick="staffModal()" class="btn-primary"><i data-lucide="plus"></i> إضافة</button>
-                    </div>
-                    <div class="grid gap-4">
-                        ${state.staff.map((s, i) => `
-                            <div onclick="profileModal(${i})" class="glass-card p-5 flex justify-between items-center hover:bg-slate-50 transition cursor-pointer">
-                                <div class="flex gap-4 items-center">
-                                    <div class="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-black">${s.name[0]}</div>
-                                    <div>
-                                        <h4 class="font-bold text-sm">${s.name}</h4>
-                                        <p class="text-[9px] font-bold text-slate-400">${s.role}</p>
-                                    </div>
-                                </div>
-                                <div class="text-left">
-                                    <p class="font-black text-slate-900">${calc(s).net.toLocaleString()}</p>
-                                    <p class="text-[8px] text-emerald-500 font-bold">الصافي</p>
-                                </div>
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-black">طاقم العمل</h3>
+                    <button onclick="staffModal()" class="btn-primary py-2 px-4 text-xs"><i data-lucide="plus"></i> إضافة موظف</button>
+                </div>
+                <div class="grid gap-3">
+                    ${state.staff.map((s, i) => `
+                        <div onclick="profileModal(${i})" class="glass-card p-4 flex justify-between items-center cursor-pointer hover:border-blue-200 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-black text-white rounded-xl flex items-center justify-center font-bold">${s.name[0]}</div>
+                                <div><p class="font-bold text-sm">${s.name}</p><p class="text-[10px] text-slate-400 font-bold">${s.role}</p></div>
                             </div>
-                        `).join('') || '<p class="text-center py-10 text-slate-400 font-bold">أضف أول موظف الآن</p>'}
-                    </div>
+                            <div class="text-left"><p class="font-black text-slate-900">${calc(s).net}</p><span class="text-[8px] opacity-40 uppercase">NET</span></div>
+                        </div>
+                    `).join('') || '<div class="text-center py-20"><i data-lucide="users" class="mx-auto opacity-10 mb-2" size="48"></i><p class="opacity-30 font-bold">لا يوجد موظفين حالياً</p></div>'}
                 </div>
             `;
+            lucide.createIcons();
         }
 
         function staffModal(idx = null) {
@@ -364,28 +286,32 @@
             const b = document.getElementById('modal-body');
             document.getElementById('modal-overlay').classList.remove('hidden');
             b.innerHTML = `
-                <h3 class="text-xl font-black mb-6 text-right">${idx !== null ? 'تعديل موظف' : 'موظف جديد'}</h3>
+                <h3 class="text-2xl font-black mb-8 text-right">إدخال بيانات الموظف</h3>
                 <div class="space-y-4 text-right">
-                    <input id="s-name" value="${s.name}" placeholder="الاسم" class="input-global">
-                    <input id="s-role" value="${s.role}" placeholder="الوظيفة" class="input-global">
-                    <input id="s-base" type="number" value="${s.base}" placeholder="الراتب الأساسي" class="input-global font-black">
-                    <button onclick="saveStaff(${idx})" class="btn-primary w-full mt-4">حفظ</button>
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">اسم الموظف الرباعي</label>
+                    <input id="s-name" value="${s.name}" placeholder="مثال: أحمد محمد علي" class="input-global">
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">المسمى الوظيفي</label>
+                    <input id="s-role" value="${s.role}" placeholder="مثال: مبيعات" class="input-global">
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">الراتب الأساسي بالدينار</label>
+                    <input id="s-base" type="number" value="${s.base}" class="input-global font-black text-lg">
+                    <div class="grid grid-cols-2 gap-3 pt-6">
+                        <button onclick="saveStaff(${idx})" class="btn-primary">حفظ البيانات</button>
+                        <button onclick="closeModal()" class="btn-secondary">إغلاق</button>
+                    </div>
                 </div>
             `;
         }
 
         function saveStaff(idx) {
-            const name = document.getElementById('s-name').value;
-            const role = document.getElementById('s-role').value;
-            const base = parseFloat(document.getElementById('s-base').value) || 0;
-            if(!name) return;
-            const data = { 
-                name, role, base, 
-                otHours: idx !== null ? state.staff[idx].otHours : 0, 
-                absDays: idx !== null ? state.staff[idx].absDays : 0, 
-                lateHrs: idx !== null ? state.staff[idx].lateHrs : 0,
-                discounts: idx !== null ? (state.staff[idx].discounts || []) : []
+            const data = {
+                name: document.getElementById('s-name').value,
+                role: document.getElementById('s-role').value,
+                base: parseFloat(document.getElementById('s-base').value) || 0,
+                otHours: idx !== null ? state.staff[idx].otHours : 0,
+                absDays: idx !== null ? state.staff[idx].absDays : 0,
+                lateHrs: idx !== null ? state.staff[idx].lateHrs : 0
             };
+            if(!data.name) return;
             if(idx !== null) state.staff[idx] = data; else state.staff.push(data);
             save(); closeModal(); switchTab('staff');
         }
@@ -396,71 +322,52 @@
             const b = document.getElementById('modal-body');
             document.getElementById('modal-overlay').classList.remove('hidden');
             b.innerHTML = `
-                <div class="flex justify-between mb-8">
-                    <div class="text-right">
-                        <h3 class="text-2xl font-black">${s.name}</h3>
-                        <p class="text-sm font-bold text-slate-400">${s.role}</p>
-                    </div>
+                <div class="flex justify-between items-center mb-8">
+                    <div><h3 class="text-2xl font-black">${s.name}</h3><p class="text-sm text-slate-400">${s.role}</p></div>
                     <button onclick="closeModal()"><i data-lucide="x"></i></button>
                 </div>
-                <div class="grid grid-cols-2 gap-4 mb-6 text-right">
-                    <div class="p-4 bg-slate-50 rounded-2xl">
-                        <label class="text-[9px] font-black text-slate-400 block">غياب (أيام)</label>
-                        <input type="number" value="${s.absDays}" onchange="upStaff(${idx},'absDays',this.value)" class="input-global mt-1">
-                    </div>
-                    <div class="p-4 bg-slate-50 rounded-2xl">
-                        <label class="text-[9px] font-black text-slate-400 block">تأخير (ساعات)</label>
-                        <input type="number" value="${s.lateHrs}" onchange="upStaff(${idx},'lateHrs',this.value)" class="input-global mt-1">
-                    </div>
-                    <div class="p-4 bg-slate-50 rounded-2xl">
-                        <label class="text-[9px] font-black text-slate-400 block">إضافي (ساعات)</label>
-                        <input type="number" value="${s.otHours}" onchange="upStaff(${idx},'otHours',this.value)" class="input-global mt-1">
-                    </div>
-                    <div class="p-4 bg-blue-50 rounded-2xl flex flex-col justify-center items-center">
-                        <p class="text-[9px] font-black text-blue-600">صافي المستحق</p>
-                        <p class="text-xl font-black text-blue-800">${c.net}</p>
-                    </div>
+                <div class="grid grid-cols-2 gap-4 text-right">
+                    <div class="p-4 bg-slate-50 rounded-2xl"><label class="text-[10px] font-black text-slate-400">غياب (أيام)</label><input type="number" value="${s.absDays}" onchange="upStaff(${idx},'absDays',this.value)" class="input-global py-2 mt-2"></div>
+                    <div class="p-4 bg-slate-50 rounded-2xl"><label class="text-[10px] font-black text-slate-400">تأخير (ساعات)</label><input type="number" value="${s.lateHrs}" onchange="upStaff(${idx},'lateHrs',this.value)" class="input-global py-2 mt-2"></div>
+                    <div class="p-4 bg-slate-50 rounded-2xl"><label class="text-[10px] font-black text-slate-400">إضافي (ساعات)</label><input type="number" value="${s.otHours}" onchange="upStaff(${idx},'otHours',this.value)" class="input-global py-2 mt-2"></div>
+                    <div class="p-4 bg-blue-600 text-white rounded-2xl flex flex-col justify-center items-center shadow-xl shadow-blue-500/20"><span class="text-[10px] font-bold opacity-70">صافي الاستحقاق</span><span class="text-2xl font-black">${c.net}</span></div>
                 </div>
-                <div class="flex gap-2">
-                    <button onclick="staffModal(${idx})" class="btn-primary bg-slate-100 !text-slate-600 flex-1">تعديل البيانات</button>
-                    <button onclick="delStaff(${idx})" class="btn-primary bg-rose-50 !text-rose-600"><i data-lucide="trash-2"></i></button>
+                <div class="flex gap-2 mt-8">
+                    <button onclick="staffModal(${idx})" class="btn-secondary flex-1">تعديل الملف</button>
+                    <button onclick="delStaff(${idx})" class="p-4 bg-rose-50 text-rose-500 rounded-2xl"><i data-lucide="trash-2"></i></button>
                 </div>
             `;
             lucide.createIcons();
         }
 
         function upStaff(i,k,v) { state.staff[i][k] = v; save(); profileModal(i); }
-        function delStaff(i) { if(confirm('حذف؟')) { state.staff.splice(i,1); save(); closeModal(); switchTab('staff'); } }
+        function delStaff(i) { if(confirm('حذف الموظف نهائياً؟')) { state.staff.splice(i,1); save(); closeModal(); switchTab('staff'); } }
 
         function renderLedger(c) {
             c.innerHTML = `
-                <div class="tab-content">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-black">المصروفات</h3>
-                        <button onclick="ledgerModal()" class="btn-primary"><i data-lucide="plus"></i> إضافة</button>
-                    </div>
-                    <div class="space-y-3">
-                        ${state.ledger.slice().reverse().map((ex, i) => {
-                            const oIdx = state.ledger.length - 1 - i;
-                            return `
-                                <div class="glass-card p-5 flex justify-between items-center">
-                                    <div class="text-right">
-                                        <h4 class="font-bold text-sm">${ex.title}</h4>
-                                        <p class="text-[9px] text-slate-400 font-bold">${ex.date}</p>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <p class="font-black text-rose-600">${ex.amount}</p>
-                                        <div class="flex gap-1">
-                                            <button onclick="ledgerModal(${oIdx})" class="p-2 text-slate-300 hover:text-blue-500"><i data-lucide="edit-2" size="14"></i></button>
-                                            <button onclick="delLedger(${oIdx})" class="p-2 text-slate-300 hover:text-red-500"><i data-lucide="trash-2" size="14"></i></button>
-                                        </div>
-                                    </div>
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-black">سجل المصروفات</h3>
+                    <button onclick="ledgerModal()" class="btn-primary py-2 px-4 text-xs"><i data-lucide="plus"></i> إضافة مصروف</button>
+                </div>
+                <div class="space-y-3">
+                    ${state.ledger.slice().reverse().map((ex, i) => {
+                        const oIdx = state.ledger.length - 1 - i;
+                        return `
+                            <div class="glass-card p-5 flex justify-between items-center">
+                                <div class="text-right">
+                                    <p class="font-bold text-slate-800">${ex.title}</p>
+                                    <p class="text-[10px] text-slate-400 font-bold">${ex.date}</p>
                                 </div>
-                            `;
-                        }).join('') || '<p class="text-center py-10 text-slate-300 font-bold">لا يوجد مصروفات</p>'}
-                    </div>
+                                <div class="flex items-center gap-4 font-black">
+                                    <span class="text-rose-600 text-lg">${ex.amount}</span>
+                                    <button onclick="ledgerModal(${oIdx})" class="text-slate-300 hover:text-blue-500"><i data-lucide="edit-3" size="18"></i></button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') || '<div class="text-center py-20 opacity-20"><i data-lucide="receipt" class="mx-auto mb-2" size="48"></i><p class="font-bold">لا توجد سجلات</p></div>'}
                 </div>
             `;
+            lucide.createIcons();
         }
 
         function ledgerModal(idx = null) {
@@ -468,12 +375,19 @@
             const b = document.getElementById('modal-body');
             document.getElementById('modal-overlay').classList.remove('hidden');
             b.innerHTML = `
-                <h3 class="text-xl font-black mb-6 text-right">${idx !== null ? 'تعديل مصروف' : 'مصروف جديد'}</h3>
+                <h3 class="text-2xl font-black mb-8 text-right">إضافة بند مصروفات</h3>
                 <div class="space-y-4 text-right">
-                    <input id="ex-title" value="${ex.title}" placeholder="بيان المصروف" class="input-global">
-                    <input id="ex-amount" type="number" value="${ex.amount}" placeholder="القيمة" class="input-global font-black">
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">بيان المصروف</label>
+                    <input id="ex-title" value="${ex.title}" placeholder="مثلاً: صيانة تكييف، مواد نظافة..." class="input-global">
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">المبلغ المدفوع</label>
+                    <input id="ex-amount" type="number" value="${ex.amount}" class="input-global font-black text-lg">
+                    <label class="text-[11px] font-bold text-slate-400 mr-2">تاريخ الصرف</label>
                     <input id="ex-date" type="date" value="${ex.date}" class="input-global">
-                    <button onclick="saveLedger(${idx})" class="btn-primary w-full mt-4">حفظ</button>
+                    <div class="grid grid-cols-2 gap-3 pt-6">
+                        <button onclick="saveLedger(${idx})" class="btn-primary">حفظ</button>
+                        <button onclick="closeModal()" class="btn-secondary">إغلاق</button>
+                    </div>
+                    ${idx !== null ? `<button onclick="delLedger(${idx})" class="w-full text-rose-500 font-bold text-xs mt-4">حذف السجل نهائياً</button>` : ''}
                 </div>
             `;
         }
@@ -488,138 +402,143 @@
             save(); closeModal(); switchTab('ledger');
         }
 
-        function delLedger(i) { if(confirm('حذف؟')) { state.ledger.splice(i,1); save(); switchTab('ledger'); } }
+        function delLedger(i) { state.ledger.splice(i,1); save(); closeModal(); switchTab('ledger'); }
 
         function renderReports(c) {
             c.innerHTML = `
-                <div class="tab-content space-y-6 text-right">
-                    <h3 class="text-xl font-black">مركز الطباعة</h3>
+                <div class="space-y-6 text-right">
+                    <h3 class="text-xl font-black">إعدادات النظام والتقارير</h3>
                     
-                    <div class="glass-card p-6">
-                        <label class="text-[10px] font-black text-slate-400 block mb-3">اختر قالب التقرير</label>
-                        <div class="grid grid-cols-3 gap-2 mb-6">
-                            <button onclick="setTemplate('classic')" id="t-classic" class="p-3 border rounded-xl text-[10px] font-bold ${state.config.reportTemplate==='classic'?'bg-slate-900 text-white':'bg-slate-50'}">كلاسيكي</button>
-                            <button onclick="setTemplate('modern')" id="t-modern" class="p-3 border rounded-xl text-[10px] font-bold ${state.config.reportTemplate==='modern'?'bg-slate-900 text-white':'bg-slate-50'}">حديث</button>
-                            <button onclick="setTemplate('colorful')" id="t-colorful" class="p-3 border rounded-xl text-[10px] font-bold ${state.config.reportTemplate==='colorful'?'bg-slate-900 text-white':'bg-slate-50'}">ملون</button>
+                    <div class="glass-card p-6 space-y-5">
+                        <h4 class="text-sm font-black text-slate-800 border-r-4 border-black pr-2">تجهيز الكشوفات</h4>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 block mb-2 underline">عنوان الكشف المطبوع</label>
+                            <input type="text" value="${state.config.reportName}" onchange="upConfig('reportName', this.value)" class="input-global" placeholder="مثال: شهر أكتوبر 2023">
                         </div>
-
-                        <div class="space-y-3">
-                            <button onclick="exportPDF('all')" class="btn-primary w-full !bg-slate-900"><i data-lucide="file-text"></i> تقرير شامل (موظفين + مصروفات)</button>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button onclick="exportPDF('staff')" class="btn-primary w-full !bg-blue-600 text-xs"><i data-lucide="users"></i> تقرير الموظفين فقط</button>
-                                <button onclick="exportPDF('ledger')" class="btn-primary w-full !bg-rose-600 text-xs"><i data-lucide="wallet"></i> تقرير المصروفات فقط</button>
-                            </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="exportPDF('all')" class="btn-primary text-xs">كشف مالي شامل</button>
+                            <button onclick="exportPDF('staff')" class="btn-secondary text-xs">كشف الرواتب</button>
                         </div>
+                        <button onclick="exportPDF('ledger')" class="w-full py-3 bg-rose-50 text-rose-600 rounded-xl font-black text-xs">كشف المصروفات النثرية</button>
                     </div>
 
-                    <div class="p-6 glass-card">
-                         <h4 class="text-xs font-black mb-4">إعدادات الفرع</h4>
-                         <input type="text" value="${state.config.branch}" onchange="updateConfig('branch', this.value)" class="input-global mb-4" placeholder="اسم الفرع">
-                         <p class="text-[9px] text-slate-400 font-bold">تغيير اسم الفرع سيؤثر على جميع التقارير المطبوعة.</p>
+                    <div class="glass-card p-6 space-y-4">
+                        <h4 class="text-sm font-black text-rose-600 border-r-4 border-rose-600 pr-2">تحديث البيانات الكلية (خطر)</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed font-bold">يمكنك مسح الحسابات الشهرية فقط مع الإبقاء على أسماء الموظفين لتجهيز كشف شهر جديد.</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="resetData('salaries')" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 transition">تصفير الخصومات والإضافات</button>
+                            <button onclick="resetData('ledger')" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 transition">مسح جميع المصروفات</button>
+                        </div>
+                        <button onclick="resetData('all')" class="w-full py-2 text-[10px] font-black text-slate-300 hover:text-rose-500 transition underline">مسح شامل لجميع بيانات الفرع</button>
+                    </div>
+
+                    <div class="text-center pt-10">
+                        <p class="text-[9px] font-black text-slate-300 tracking-[0.2em] uppercase">Powered by NADO LIBYA IT Department</p>
                     </div>
                 </div>
             `;
-            lucide.createIcons();
         }
 
-        function setTemplate(t) {
-            state.config.reportTemplate = t;
-            save();
-            renderReports(document.getElementById('view-container'));
+        function resetData(type) {
+            if(!confirm('هل أنت متأكد؟ سيؤدي هذا لمسح البيانات المحددة بشكل نهائي.')) return;
+            if(type === 'salaries' || type === 'all') {
+                state.staff.forEach(s => { s.otHours = 0; s.absDays = 0; s.lateHrs = 0; });
+            }
+            if(type === 'ledger' || type === 'all') state.ledger = [];
+            if(type === 'all') { state.staff = []; state.config.reportName = 'كشف جديد'; }
+            save(); switchTab('reports');
+            alert('تم تحديث البيانات بنجاح.');
         }
 
-        function updateConfig(k,v) { state.config[k] = v; save(); }
+        function upConfig(k,v) { 
+            state.config[k] = v; 
+            save(); 
+            if(k==='reportName') document.getElementById('display-report-name').innerText = v;
+        }
+        
         function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
 
-        async function exportPDF(type = 'all') {
-            const temp = state.config.reportTemplate;
-            const colors = {
-                classic: { header: '#000', accent: '#333', bg: '#fff' },
-                modern: { header: '#0f172a', accent: '#2563eb', bg: '#fff' },
-                colorful: { header: '#4f46e5', accent: '#ec4899', bg: '#faf5ff' }
-            }[temp];
-
-            let sections = '';
+        async function exportPDF(type) {
+            const totalSal = state.staff.reduce((a,b)=>a+calc(b).net, 0);
+            const totalExp = state.ledger.reduce((a,b)=>a+parseFloat(b.amount), 0);
+            
+            let content = `
+                <div style="padding: 50px; font-family: 'Cairo'; direction: rtl; color: #000;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
+                        <div>
+                            <h1 style="margin:0; font-size: 32px; font-weight: 900;">NADO LIBYA</h1>
+                            <p style="margin:5px 0; font-size: 14px; font-weight: bold; color: #666;">فرع: ${state.config.branch}</p>
+                        </div>
+                        <div style="text-align: left;">
+                            <h2 style="margin:0; font-size: 20px;">${state.config.reportName}</h2>
+                            <p style="font-size: 10px; opacity: 0.6;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-LY')}</p>
+                        </div>
+                    </div>`;
 
             if(type === 'all' || type === 'staff') {
-                sections += `
-                    <h3 style="color: ${colors.accent}; border-bottom: 2px solid ${colors.accent}; padding-bottom: 5px;">كشف المرتبات - دوام 6 ساعات</h3>
-                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
-                        <thead>
-                            <tr style="background: ${colors.header}; color: #fff;">
-                                <th style="padding: 10px; border: 1px solid #ddd;">الموظف</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">الأساسي</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">إضافي</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">خصومات</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">الصافي</th>
+                content += `
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="background: #f1f5f9; padding: 10px; border-right: 5px solid #000; font-size: 16px;">كشف الرواتب والتسويات</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background: #000; color: #fff;">
+                                <th style="border: 1px solid #ddd; padding: 12px; text-align: right;">الموظف</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">الأساسي</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">إضافي</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">خصومات</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">الصافي</th>
                             </tr>
-                        </thead>
-                        <tbody>
                             ${state.staff.map(s => {
                                 const c = calc(s);
                                 return `<tr>
-                                    <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">${s.name}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">${s.base}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center; color: green;">+${Math.round(c.overtime)}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center; color: red;">-${Math.round(c.lossAbs + c.lossLate + c.manualDisc)}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-weight: 900;">${c.net}</td>
+                                    <td style="border: 1px solid #ddd; padding: 10px; font-weight: bold;">${s.name}</td>
+                                    <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">${s.base}</td>
+                                    <td style="border: 1px solid #ddd; padding: 10px; text-align: center; color: #059669;">+${c.ot}</td>
+                                    <td style="border: 1px solid #ddd; padding: 10px; text-align: center; color: #dc2626;">-${c.loss}</td>
+                                    <td style="border: 1px solid #ddd; padding: 10px; text-align: center; font-weight: 900; background: #fafafa;">${c.net}</td>
                                 </tr>`;
                             }).join('')}
-                        </tbody>
-                    </table>
-                `;
+                        </table>
+                    </div>`;
             }
 
             if(type === 'all' || type === 'ledger') {
-                sections += `
-                    <h3 style="color: ${colors.accent}; border-bottom: 2px solid ${colors.accent}; padding-bottom: 5px;">كشف المصروفات النثرية</h3>
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <thead>
-                            <tr style="background: ${colors.header}; color: #fff;">
-                                <th style="padding: 10px; border: 1px solid #ddd;">البيان</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">التاريخ</th>
-                                <th style="padding: 10px; border: 1px solid #ddd;">القيمة</th>
+                content += `
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="background: #f1f5f9; padding: 10px; border-right: 5px solid #000; font-size: 16px;">كشف المصروفات النثرية</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background: #000; color: #fff;">
+                                <th style="border: 1px solid #ddd; padding: 12px; text-align: right;">البيان</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">التاريخ</th>
+                                <th style="border: 1px solid #ddd; padding: 12px;">القيمة</th>
                             </tr>
-                        </thead>
-                        <tbody>
                             ${state.ledger.map(ex => `<tr>
-                                <td style="padding: 8px; border: 1px solid #ddd;">${ex.title}</td>
-                                <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">${ex.date}</td>
-                                <td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-weight: bold;">${ex.amount}</td>
+                                <td style="border: 1px solid #ddd; padding: 10px; font-weight: bold;">${ex.title}</td>
+                                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">${ex.date}</td>
+                                <td style="border: 1px solid #ddd; padding: 10px; text-align: center; font-weight: 900;">${ex.amount}</td>
                             </tr>`).join('')}
-                        </tbody>
-                    </table>
-                `;
+                        </table>
+                    </div>`;
             }
 
-            const total = (type === 'all' || type === 'staff' ? state.staff.reduce((a,b)=>a+calc(b).net, 0) : 0) + 
-                          (type === 'all' || type === 'ledger' ? state.ledger.reduce((a,b)=>a+parseFloat(b.amount), 0) : 0);
+            const total = (type === 'staff' || type === 'all' ? totalSal : 0) + (type === 'ledger' || type === 'all' ? totalExp : 0);
 
-            const content = `
-                <div style="padding: 40px; font-family: 'Cairo', sans-serif; direction: rtl; background: ${colors.bg}; min-height: 1000px;">
-                    <div style="text-align: center; margin-bottom: 40px; border-bottom: 4px double ${colors.header}; padding-bottom: 20px;">
-                        <h1 style="margin: 0; color: ${colors.header}; font-size: 32px;">NADO LIBYA</h1>
-                        <p style="margin: 5px 0; font-weight: bold;">تقرير فرع: ${state.config.branch}</p>
-                        <p style="font-size: 12px; opacity: 0.7;">التاريخ: ${new Date().toLocaleDateString('ar-LY')}</p>
+            content += `
+                    <div style="margin-top: 50px; border: 3px solid #000; padding: 25px; border-radius: 15px; text-align: center;">
+                        <p style="margin:0; font-size: 14px; color: #666; font-weight: bold;">إجمالي المبلغ المطلوب توفيره</p>
+                        <h1 style="margin:10px 0; font-size: 42px; font-weight: 900;">${total.toLocaleString()} ${state.config.curr}</h1>
+                        <p style="font-size: 10px; opacity: 0.5;">يعتبر هذا الكشف مستنداً داخلياً لشركة نادو ليبيا</p>
                     </div>
-                    ${sections}
-                    <div style="margin-top: 40px; padding: 20px; background: ${colors.header}; color: #fff; border-radius: 10px; text-align: center;">
-                        <p style="margin: 0; font-size: 14px;">الإجمالي النهائي المستحق</p>
-                        <h2 style="margin: 5px 0; font-size: 28px;">${total.toLocaleString()} ${state.config.curr}</h2>
-                    </div>
-                </div>
-            `;
+                </div>`;
 
             const opt = {
                 margin: 0,
-                filename: `NADO_${type}_Report_${state.config.branch}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 3 },
+                filename: `NADO_${state.config.branch}_${state.config.reportName}.pdf`,
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 2 },
                 jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(content).save();
+            html2pdf().from(content).set(opt).save();
         }
-
     </script>
 </body>
 </html>
